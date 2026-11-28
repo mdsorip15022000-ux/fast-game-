@@ -1,1 +1,16 @@
-
+name: Build Web Game
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v12
+      - name: Build
+        run: make
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: web-game
+          path: build/
